@@ -1,9 +1,9 @@
 #pragma once
 
-struct barrett {
+struct Barrett {
   unsigned int _m;
   unsigned long long im;
-  explicit barrett(unsigned int m) : _m(m), im((unsigned long long)(-1) / m + 1) {}
+  explicit Barrett(unsigned int m) : _m(m), im((unsigned long long)(-1) / m + 1) {}
   unsigned int umod() const { return _m; }
   unsigned int mul(unsigned int a, unsigned int b) const {
     unsigned long long z = a;

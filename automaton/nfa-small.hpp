@@ -10,11 +10,7 @@ class NFASmall {
 
  public:
   NFASmall() {}
-  NFASmall(int size_, int start_, T final_)
-      : size(size_),
-        start(start_),
-        final(final_),
-        map(size_, vector<T>(c_size, 0)) {}
+  NFASmall(int size_, int start_, T final_) : size(size_), start(start_), final(final_), map(size_, vector<T>(c_size, 0)) {}
   void add(int p, char c, int q) { map[p][c - c_min] |= T(1) << q; }
   void remove(int p, char c, int q) { map[p][c - c_min] &= ~(T(1) << q); }
 

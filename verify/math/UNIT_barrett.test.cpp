@@ -4,7 +4,7 @@
 #include "math/barrett.hpp"
 
 void test_mod(unsigned int mod) {
-  barrett bt(mod);
+  Barrett bt(mod);
   assert(bt.umod() == mod);
   vector<unsigned int> xs{0, 1, 2, mod - 1, mod / 2, 123456789u, 4000000000u};
   for (unsigned int a : xs) {

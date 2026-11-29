@@ -7,13 +7,8 @@ class DFASmall {
 
  public:
   DFASmall() {}
-  DFASmall(int size_, int start_, T final_)
-      : _size(size_),
-        _start(start_),
-        _final(final_),
-        map(size_, vector<int>(c_size, -1)) {}
-  DFASmall(int size_, int start_, T final_, const vector<vector<int>> &map_)
-      : _size(size_), _start(start_), _final(final_), map(map_) {}
+  DFASmall(int size, int start, T final) : _size(size), _start(start), _final(final), map(size, vector<int>(c_size, -1)) {}
+  DFASmall(int size, int start, T final, const vector<vector<int>>& map_) : _size(size), _start(start), _final(final), map(map_) {}
   void set(int p, char c, int q) { map[p][c - c_min] = q; }
   int get(int p, char c) { return map[p][c - c_min]; }
 
@@ -88,7 +83,7 @@ class DFASmall {
     return t_dfa(size1, index[_start], final1, map1).normalize();
   }
 
-  bool operator==(const t_dfa &d) const {
+  bool operator==(const t_dfa& d) const {
     if (_size != d._size) return false;
     if (_start != d._start) return false;
     if (_final != d._final) return false;
@@ -103,7 +98,7 @@ class DFASmall {
   T _final;
   vector<vector<int>> map;
 
-  bool equivalent(int i, int j, const vector<int> &partition) {
+  bool equivalent(int i, int j, const vector<int>& partition) {
     if (i == j) return true;
     for (int k = 0; k < c_size; k++)
       if (partition[map[i][k]] != partition[map[j][k]]) return false;

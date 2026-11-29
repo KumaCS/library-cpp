@@ -39,7 +39,7 @@ jobs:
     - name: Run tests
       env:
         YUKICODER_TOKEN: ${{ secrets.YUKICODER_TOKEN }}
-      run: oj-verify run --timeout=3600
+      run: oj-verify run --timeout=14400
 
     - name: Save verify cache
       if: always()

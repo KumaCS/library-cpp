@@ -28,6 +28,10 @@ inline bool chmax(T1& a, T2 b) {
   return false;
 }
 template <class T1, class T2>
+inline void chmod(T1& a, T2 b) {
+  if ((a %= b) < 0) a += b;
+}
+template <class T1, class T2>
 inline bool chmin_opt(optional<T1>& a, T2 b) {
   if (!a || a > b) {
     a = b;
@@ -55,4 +59,11 @@ int topbit(T x) {
 template <class T>
 int lowbit(T x) {
   return (x == 0 ? -1 : __builtin_ctzll(x));
+}
+template <class I>
+I gcd(I a, I b) {
+  if (a < 0) a = -a;
+  if (b < 0) b = -b;
+  while (b != 0) swap(a %= b, b);
+  return a;
 }

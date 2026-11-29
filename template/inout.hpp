@@ -7,6 +7,22 @@ struct Fast {
   }
 } fast;
 
+istream& operator>>(istream& is, __uint128_t& x) {
+  string s;
+  is >> s;
+  x = 0;
+  for (char c : s) x = x * 10 + (c - '0');
+  return is;
+}
+istream& operator>>(istream& is, __int128_t& x) {
+  string s;
+  is >> s;
+  bool neg = s[0] == '-';
+  x = 0;
+  for (size_t i = neg; i < s.size(); i++) x = x * 10 - (s[i] - '0');
+  if (!neg) x = -x;
+  return is;
+}
 ostream& operator<<(ostream& os, __uint128_t x) {
   char buf[40];
   size_t k = 0;
@@ -15,47 +31,44 @@ ostream& operator<<(ostream& os, __uint128_t x) {
   while (k) os << buf[--k];
   return os;
 }
-ostream& operator<<(ostream& os, __int128_t x) {
-  return x < 0 ? (os << '-' << (__uint128_t)(-x)) : (os << (__uint128_t)x);
-}
+ostream& operator<<(ostream& os, __int128_t x) { return x < 0 ? (os << '-' << (__uint128_t)(-x)) : (os << (__uint128_t)x); }
+template <class T1, class T2>
+istream& operator>>(istream& is, pair<T1, T2>& p) { return is >> p.first >> p.second; }
+template <class T>
+ostream& operator<<(ostream& os, const vector<T>& a);
 template <class T, size_t N>
 ostream& operator<<(ostream& os, const array<T, N>& a);
 template <class T1, class T2>
-istream& operator>>(istream& is, pair<T1, T2>& p) {
-  return is >> p.first >> p.second;
-}
-template <class T1, class T2>
-ostream& operator<<(ostream& os, const pair<T1, T2>& p) {
-  return os << p.first << " " << p.second;
-}
+ostream& operator<<(ostream& os, const pair<T1, T2>& p) { return os << p.first << " " << p.second; }
 template <class T>
 istream& operator>>(istream& is, vector<T>& a) {
   for (auto& v : a) is >> v;
   return is;
 }
+template <class T, size_t N>
+istream& operator>>(istream& is, array<T, N>& a) {
+  for (auto& v : a) is >> v;
+  return is;
+}
+#define PRINT_ITER(os, a)                     \
+  for (auto it = a.begin(); it != a.end();) { \
+    os << *it;                                \
+    if (++it != a.end()) os << " ";           \
+  }
 template <class T>
 ostream& operator<<(ostream& os, const vector<T>& a) {
-  for (auto it = a.begin(); it != a.end();) {
-    os << *it;
-    if (++it != a.end()) os << " ";
-  }
+  PRINT_ITER(os, a)
   return os;
 }
 template <class T, size_t N>
 ostream& operator<<(ostream& os, const array<T, N>& a) {
-  for (auto it = a.begin(); it != a.end();) {
-    os << *it;
-    if (++it != a.end()) os << " ";
-  }
+  PRINT_ITER(os, a)
   return os;
 }
 template <class T>
 ostream& operator<<(ostream& os, const set<T>& st) {
   os << "{";
-  for (auto it = st.begin(); it != st.end();) {
-    os << *it;
-    if (++it != st.end()) os << ",";
-  }
+  PRINT_ITER(os, st)
   os << "}";
   return os;
 }
@@ -142,13 +155,9 @@ vector<vector<pair<int, T>>> weighted(int n, int m, bool directed = false, int o
 }
 }  // namespace Graph
 namespace Tree {
-vector<vector<int>> unweighted(int n, bool directed = false, int offset = 1) {
-  return Graph::unweighted(n, n - 1, directed, offset);
-}
+vector<vector<int>> unweighted(int n, bool directed = false, int offset = 1) { return Graph::unweighted(n, n - 1, directed, offset); }
 template <class T>
-vector<vector<pair<int, T>>> weighted(int n, bool directed = false, int offset = 1) {
-  return Graph::weighted<T>(n, n - 1, directed, offset);
-}
+vector<vector<pair<int, T>>> weighted(int n, bool directed = false, int offset = 1) { return Graph::weighted<T>(n, n - 1, directed, offset); }
 vector<vector<int>> rooted(int n, bool to_root = true, bool to_leaf = true, int offset = 1) {
   vector<vector<int>> g(n);
   for (int i = 1; i < n; i++) {

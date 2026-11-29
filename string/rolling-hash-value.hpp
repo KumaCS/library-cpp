@@ -41,8 +41,7 @@ struct RollingHashValueReversible : RollingHashBase {
   RollingHashValueReversible reversed() const {
     return RollingHashValueReversible(reverse_hash, hash, power);
   }
-  friend RollingHashValueReversible operator+(RollingHashValueReversible lhs,
-                                              RollingHashValueReversible rhs) {
+  friend RollingHashValueReversible operator+(RollingHashValueReversible lhs, RollingHashValueReversible rhs) {
     return lhs += rhs;
   }
   friend bool operator==(RollingHashValueReversible lhs, RollingHashValueReversible rhs) {

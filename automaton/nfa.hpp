@@ -10,11 +10,7 @@ class NFA {
 
  public:
   NFA() {}
-  NFA(int size_, int start_)
-      : _size(size_),
-        _start(start_),
-        _final(size_, false),
-        map(size_, vector(c_size, vector<bool>(size_, false))) {}
+  NFA(int size, int start) : _size(size), _start(start), _final(size, false), map(size, vector(c_size, vector<bool>(size, false))) {}
   void add(int p, char c, int q) { map[p][c - c_min][q] = true; }
   void remove(int p, char c, int q) { map[p][c - c_min][q] = false; }
   void set_final(int p, bool f) { _final[p] = f; }

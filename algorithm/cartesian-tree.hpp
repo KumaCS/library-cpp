@@ -1,11 +1,11 @@
 #pragma once
 
 // min
-// (root, nodes)
+// (root, nodes), root = -1 if empty
 // node: (parent, left, right)
 template <class T>
 pair<int, vector<array<int, 3>>> CartesianTree(const vector<T>& v) {
-  int root = 0;
+  int root = v.empty() ? -1 : 0;
   vector<array<int, 3>> nodes(v.size(), {-1, -1, -1});
   vector<int> st(v.size(), 0);
   int top = 0;
@@ -21,4 +21,27 @@ pair<int, vector<array<int, 3>>> CartesianTree(const vector<T>& v) {
     }
   }
   return {root, nodes};
+}
+
+vector<pair<int, int>> CartesianTreeToMinRange(int root, const vector<array<int, 3>>& nodes) {
+  const int n = nodes.size();
+  vector<pair<int, int>> lrs(n, {-1, -1});
+  vector<int> qu;
+  qu.reserve(n);
+  int k = 0;
+  qu.push_back(root);
+  lrs[root] = {0, n};
+  while (k < qu.size()) {
+    int x = qu[k++];
+    auto [_, l, r] = nodes[x];
+    if (l != -1) {
+      lrs[l] = {lrs[x].first, x};
+      qu.push_back(l);
+    }
+    if (r != -1) {
+      lrs[r] = {x + 1, lrs[x].second};
+      qu.push_back(r);
+    }
+  }
+  return lrs;
 }

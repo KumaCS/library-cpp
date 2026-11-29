@@ -26,7 +26,7 @@ struct BinomialGeneralMod {
       u32 p = ps[i], e = es[i], q = qs[i];
       auto& f = fs[i];
       auto& fi = fis[i];
-      const barrett& bt = brs[i];
+      const Barrett& bt = brs[i];
       u32 val1 = 1;
       u64 e1 = 0;
       for (u64 x = n; x;) {
@@ -51,12 +51,12 @@ struct BinomialGeneralMod {
  private:
   const u32 m;
   vector<u32> ps, es, qs, crt_inv;
-  vector<barrett> brs;
+  vector<Barrett> brs;
   vector<vector<u32>> fs, fis;
   void add_prime_power(u32 p, u32& m1) {
     u32 e = 0, q = 1;
     while (m1 % p == 0) m1 /= p, e++, q *= p;
-    barrett bt(q);
+    Barrett bt(q);
     ps.push_back(p);
     es.push_back(e);
     qs.push_back(q);
@@ -68,13 +68,13 @@ struct BinomialGeneralMod {
     for (u32 i = q - 1; i > 0; i--) fi[i - 1] = i % p == 0 ? fi[i] : bt.mul(fi[i], i);
     fis.push_back(fi);
   }
-  u32 block_pow(const barrett& bt, u32 x, u64 n) const {
+  u32 block_pow(const Barrett& bt, u32 x, u64 n) const {
     u32 mod = bt.umod();
     if (x == 1 || mod == 1) return 1 % mod;
     if (x + 1 == mod) return n % 2 ? x : 1;
     return pow(bt, x, n);
   }
-  u32 pow(const barrett& bt, u32 x, u64 n) const {
+  u32 pow(const Barrett& bt, u32 x, u64 n) const {
     u32 y = 1;
     while (n) {
       if (n & 1) y = bt.mul(x, y);

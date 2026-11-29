@@ -7,7 +7,7 @@ struct DynamicModInt {
   using mint = DynamicModInt;
   static void set_mod(int m) {
     assert(1 <= m);
-    bar = barrett(m);
+    bar = Barrett(m);
   }
   static constexpr unsigned int get_mod() { return (int)bar.umod(); }
   static mint raw(int v) {
@@ -90,7 +90,7 @@ struct DynamicModInt {
  private:
   unsigned int _v;
   static constexpr unsigned int umod() { return bar.umod(); }
-  static barrett bar;
+  static Barrett bar;
 };
 template <int id>
-barrett DynamicModInt<id>::bar(998244353);
+Barrett DynamicModInt<id>::bar(998244353);

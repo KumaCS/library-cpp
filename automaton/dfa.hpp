@@ -7,20 +7,19 @@ class DFA {
 
  public:
   DFA() {}
-  DFA(int size, int start)
-      : _size(size),
-        _start(start),
-        _final(size, false),
-        map(size, vector<int>(c_size, -1)) {}
-  DFA(int size, int start, const vector<vector<int>> &map_)
-      : _size(size), _start(start), _final(size, false), map(map_) {}
-  DFA(int size, int start, const vector<bool> final_,
-      const vector<vector<int>> &map_)
-      : _size(size), _start(start), _final(final_), map(map_) {}
+  DFA(int size, int start) : _size(size), _start(start), _final(size, false), map(size, vector<int>(c_size, -1)) {}
+  DFA(int size, int start, const vector<vector<int>>& map_) : _size(size), _start(start), _final(size, false), map(map_) {}
+  DFA(int size, int start, const vector<bool> final_, const vector<vector<int>>& map_) : _size(size), _start(start), _final(final_), map(map_) {}
   void set(int p, char c, int q) { map[p][c - c_min] = q; }
-  int get(int p, char c) { return map[p][c - c_min]; }
+  int get(int p, char c) const { return map[p][c - c_min]; }
   void set_final(int p, bool f) { _final[p] = f; }
-  bool get_final(int p) { return _final[p]; }
+  bool get_final(int p) const { return _final[p]; }
+  template <class S>
+  bool run(const S& s) const {
+    int x = _start;
+    for (auto c : s) x = get(x, c);
+    return get_final(x);
+  }
 
   t_dfa normalize() {
     vector<bool> seen(_size, false);
@@ -47,7 +46,8 @@ class DFA {
     for (int i = 0; i < size1; i++) final1[i] = _final[states[i]];
     vector<vector<int>> map1(size1, vector<int>(c_size, -1));
     for (int i = 0; i < size1; i++)
-      for (int j = 0; j < c_size; j++) map1[i][j] = index[map[states[i]][j]];
+      for (int j = 0; j < c_size; j++)
+        map1[i][j] = index[map[states[i]][j]];
     return t_dfa(size1, index[_start], final1, map1);
   }
 
@@ -89,11 +89,12 @@ class DFA {
       }
     vector<vector<int>> map1(size1, vector<int>(c_size, -1));
     for (int i = 0; i < size1; i++)
-      for (int j = 0; j < c_size; j++) map1[i][j] = index[map[leader[i]][j]];
+      for (int j = 0; j < c_size; j++)
+        map1[i][j] = index[map[leader[i]][j]];
     return t_dfa(size1, index[_start], final1, map1).normalize();
   }
 
-  bool operator==(const t_dfa &d) const {
+  bool operator==(const t_dfa& d) const {
     if (_size != d._size) return false;
     if (_start != d._start) return false;
     if (_final != d._final) return false;
@@ -107,7 +108,7 @@ class DFA {
   vector<bool> _final;
   vector<vector<int>> map;
 
-  bool equivalent(int i, int j, const vector<int> &partition) {
+  bool equivalent(int i, int j, const vector<int>& partition) {
     if (i == j) return true;
     for (int k = 0; k < c_size; k++)
       if (partition[map[i][k]] != partition[map[j][k]]) return false;
