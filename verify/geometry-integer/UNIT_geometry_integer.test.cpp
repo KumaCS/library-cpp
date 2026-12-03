@@ -6,6 +6,21 @@
 
 int main() {
   {
+    Point a{0, 0}, b{2, 0};
+    assert(ccw(a, b, {1, 1}) == 1);
+    assert(ccw(a, b, {1, -1}) == -1);
+    assert(ccw(a, b, {-1, 0}) == 2);
+    assert(ccw(a, b, {3, 0}) == -2);
+    assert(ccw(a, b, {1, 0}) == 0);
+    Line l{a, b};
+    assert(is_parallel(l, Line{{0, 1}, {2, 1}}));
+    assert(is_orthogonal(l, Line{{1, -1}, {1, 1}}));
+    Polygon p{{0, 0}, {4, 0}, {1, 1}, {0, 4}};
+    assert(area2(p) == 8 && !is_convex(p));
+    assert(contains_polygon(p, {1, 0}) == 1);
+    assert(contains_polygon(p, {3, 3}) == 0);
+  }
+  {
     Point a{4000000000LL, 4000000000LL};
     Point b{-4000000000LL, 4000000000LL};
     assert(cross(a, b) == (WideInteger)32 * 1000000000000000000LL);
@@ -26,6 +41,7 @@ int main() {
   }
   Polygon C{{0, 0}, {4, 0}, {4, 3}, {0, 3}};
   assert(area2(C) == 24);
+  assert(is_convex(C));
   assert(contains_convex(C, {2, 1}) == 2);
   assert(contains_convex(C, {4, 1}) == 1);
   assert(contains_convex(C, {5, 1}) == 0);

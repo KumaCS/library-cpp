@@ -36,8 +36,8 @@ struct FastSparseTable {
     } else if (a + 1 == b) {
       return M::op(suf[l], pre[r]);
     } else {
-      M p = a[l];
-      for (int i = l + 1; i < r; i++) p = M::op(p, data[i]);
+      T p = data[l];
+      for (int i = l + 1; i <= r; i++) p = M::op(p, data[i]);
       return p;
     }
   }

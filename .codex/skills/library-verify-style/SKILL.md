@@ -15,8 +15,10 @@ description: Create, revise, review, or run verification code for this C++ compe
 
 ## 検証方法の選択
 
+AOJ の問題は原則として使わない．
+
 1. 機能を十分に直接検証できる Library Checker 問題があれば使う．この場合，同じ機能のための UNIT を追加しない．
-2. Library Checker に適切な問題がなければ，AOJ など安定した online judge の問題を使う．
+2. Library Checker に適切な問題がなければ，AOJ 以外の安定した online judge の問題を使う．
 3. 対応問題がない場合，または問題だけでは重要な API・境界条件を検証できない場合だけ UNIT を使う．既存の judge 検証と重なる部分ではなく，不足する性質を対象にする．
 
 複数の Library Checker 問題が別々の操作を検証する場合は必要なものだけを追加する．一つの問題で複数実装を検証するときは，既存例に合わせて filename の variant 部分で区別する．
@@ -25,7 +27,7 @@ description: Create, revise, review, or run verification code for this C++ compe
 
 - Library Checker は `verify/<category>/LC_<problem>[.<variant>].test.cpp` とする．
 - 独自 UNIT は `verify/<category>/UNIT_<feature>.test.cpp` とする．
-- AOJ は周辺例に合わせて `AOJ_<problem>.test.cpp` とする．
+- Library Checker 以外の judge は周辺例に合わせた filename とする．
 - 1 行目に `#define PROBLEM "<url>"` を置き，続けて `template/template.hpp`，対象ヘッダ，追加依存を include する．
 - judge 検証では問題の入出力を対象 API へ直接写像し，別実装を verification code 内に持ち込まない．
 

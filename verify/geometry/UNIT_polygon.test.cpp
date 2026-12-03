@@ -16,6 +16,28 @@ Polygon convex_polygon_cut_naive(const Polygon& P, const Line& l) {
 }
 
 int main() {
+  {
+    Polygon p{{-30, 29}, {-28, -8}, {-17, -27}, {-7, -27},
+              {15, -25}, {30, -21}, {-6, 28}, {-23, 29}};
+    auto [i, j] = convex_polygon_diameter(p);
+    assert(equals(norm(p[i] - p[j]), 6100));
+  }
+  {
+    Polygon square{{0, 0}, {4, 0}, {4, 3}, {0, 3}};
+    assert(equals(area(square), 12) && is_convex(square));
+    assert(contains_polygon(square, {2, 1}) == 2);
+    assert(contains_polygon(square, {4, 1}) == 1);
+    assert(contains_polygon(square, {5, 1}) == 0);
+    Polygon concave{{0, 0}, {4, 0}, {1, 1}, {0, 4}};
+    assert(!is_convex(concave));
+    assert(contains_polygon(concave, {0.5, 0.5}) == 2);
+    assert(contains_polygon(concave, {3, 3}) == 0);
+    Points boundary{{0, 0}, {1, 0}, {2, 0}, {2, 2}, {0, 2}, {1, 1}, {0, 0}};
+    assert(convex_hull(boundary).size() == 4);
+    assert(convex_hull<true>(boundary).size() == 5);
+    assert(convex_hull(Points{{0, 0}, {1, 0}, {2, 0}}).size() == 2);
+    assert(convex_hull<true>(Points{{0, 0}, {1, 0}, {2, 0}}).size() == 3);
+  }
   Polygon C{{0, 0}, {2, 0}, {2, 2}, {0, 2}};
   assert(argmax_dot(C, {1, 0}) == 1);
   assert(argmax_dot(C, {0, -1}) == 0);
@@ -43,6 +65,13 @@ int main() {
     vector<Point> ps(20);
     for (auto& p : ps) p = Point{(Real)coord(rng), (Real)coord(rng)};
     Polygon P = convex_hull(ps);
+    if (!P.empty()) {
+      auto [i, j] = convex_polygon_diameter(P);
+      Real want = 0;
+      for (const Point& p : P)
+        for (const Point& q : P) want = max(want, norm(p - q));
+      assert(equals(norm(P[i] - P[j]), want));
+    }
     if (P.size() < 3) continue;
     rotate(P.begin(), P.begin() + rng() % P.size(), P.end());
     Point dir{(Real)coord(rng), (Real)coord(rng)};

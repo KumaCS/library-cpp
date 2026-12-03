@@ -8,7 +8,7 @@
 using mint = ModInt998244353;
 using DP = DirichletSeriesPrefixSum<mint>;
 
-DP read_series(long long n, const vector<long long>& xs) {
+DP read_series(long long n, const vector<int64_t>& xs) {
   vector<mint> values(xs.size());
   in(values);
   DP f(n);

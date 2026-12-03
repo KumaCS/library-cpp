@@ -104,8 +104,8 @@ pair<int, int> convex_polygon_diameter(const Polygon& C) {
   if (N == 2) return {0, 1};
   int is = 0, js = 0;
   for (int i = 1; i < N; i++) {
-    if (C[i].y > C[is].y) is = i;
-    if (C[i].y < C[js].y) js = i;
+    if (C[i].y > C[is].y || (C[i].y == C[is].y && C[i].x > C[is].x)) is = i;
+    if (C[i].y < C[js].y || (C[i].y == C[js].y && C[i].x < C[js].x)) js = i;
   }
   Real maxdis = norm(C[is] - C[js]);
 
